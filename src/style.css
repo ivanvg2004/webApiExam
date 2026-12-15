@@ -76,9 +76,159 @@ p {
   width: 1126px;
   max-width: 100%;
   margin: 0 auto;
+  padding: 16px;
   text-align: center;
   min-height: 100svh;
-  display: flex;
-  flex-direction: column;
   box-sizing: border-box;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.controls input,
+.controls select {
+  min-height: 40px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-h);
+}
+
+.controls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#search {
+  min-width: 220px;
+}
+
+#limit {
+  width: 76px;
+}
+
+.selected-breed {
+  max-width: 700px;
+  margin: 16px auto;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-align: left;
+  overflow: hidden;
+}
+
+.selected-breed[hidden] {
+  display: none;
+}
+
+.selected-breed img {
+  width: 220px;
+  height: 180px;
+  object-fit: cover;
+}
+
+.selected-breed div {
+  padding: 16px;
+}
+
+#breed-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.breed-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.breed-card button {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-h);
+  cursor: pointer;
+  text-align: left;
+}
+
+.breed-card img {
+  width: 100%;
+  height: 180px;
+  display: block;
+  object-fit: cover;
+}
+
+.breed-card h3 {
+  min-height: 70px;
+  margin: 0;
+  padding: 12px;
+  text-align: center;
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.pagination button {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-h);
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  #breed-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 32px;
+  }
+
+  .controls,
+  .controls label {
+    width: 100%;
+  }
+
+  .controls input,
+  .controls select {
+    width: 100%;
+  }
+
+  #breed-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .selected-breed {
+    grid-template-columns: 1fr;
+  }
+
+  .selected-breed img {
+    width: 100%;
+    height: 220px;
+  }
 }
